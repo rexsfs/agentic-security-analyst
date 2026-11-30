@@ -1,3 +1,4 @@
+"""Figure 4.11 - Login."""
 import time
 
 import streamlit as st
@@ -11,7 +12,7 @@ LOCK_SECONDS = 60
 
 def render() -> None:
     with st.container(key="login_card"):
-                md(f'<div class="login-brand">{ICON["shield"]}<div class="login-title">Agentic Security Analyst</div></div>'
+        md(f'<div class="login-brand">{ICON["shield"]}<div class="login-title">Agentic Security Analyst</div></div>')
 
         with st.form("login_form", border=False):
             admin_id = st.text_input("Administrator ID", autocomplete="username")
