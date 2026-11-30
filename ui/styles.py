@@ -30,34 +30,35 @@ section[data-testid="stSidebar"] .stButton button > div > span{display:flex; ali
 section[data-testid="stSidebar"] .stButton button p{white-space:nowrap; text-align:left}
 section[data-testid="stSidebar"] .stButton button{
   background:transparent; border:none; color:#e5e9f2; width:100%; justify-content:flex-start;
-  padding:.7rem 1.1rem; min-height:56px; border-radius:6px; font-size:1.05rem; font-weight:500; box-shadow:none}
-section[data-testid="stSidebar"] .stButton button p{font-size:1.05rem}
+  padding:.6rem 1rem; min-height:48px; border-radius:6px; font-size:.98rem; font-weight:500; box-shadow:none}
+section[data-testid="stSidebar"] .stButton button p{font-size:.98rem}
 section[data-testid="stSidebar"] .stButton button:hover{background:rgba(255,255,255,.07); color:#fff}
 section[data-testid="stSidebar"] .stButton button:focus:not(:active){color:#fff; border:none}
 section[data-testid="stSidebar"] .stButton button[data-testid="stBaseButton-primary"]{background:var(--blue); color:#fff}
-section[data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"]{font-size:1.5rem; margin-right:.6rem}
+section[data-testid="stSidebar"] .stButton button [data-testid="stIconMaterial"]{font-size:1.35rem; margin-right:.6rem}
 section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem; left:1rem; width:268px !important; border-top:1px solid rgba(255,255,255,.15); padding-top:1.5rem}
-.brand{display:flex; white-space:nowrap; align-items:center; gap:.75rem; color:#fff; font-weight:600; font-size:1.2rem; line-height:1.2; margin:0 0 2.6rem .4rem}
-.brand svg{width:54px; height:54px; flex:none}
+.brand{display:flex; white-space:nowrap; align-items:center; gap:.75rem; color:#fff; font-weight:600; font-size:1.08rem; line-height:1.25; margin:0 0 2.2rem .4rem}
+.brand svg{width:46px; height:46px; flex:none}
 
 /* ---------------- page header ---------------- */
-.page-title{font-size:1.9rem !important; font-weight:700; color:var(--text); margin:0; line-height:1.2}
-.page-sub{font-size:1.12rem !important; color:#1e3a8a; margin:.15rem 0 0}
-.user-chip{display:flex; align-items:center; justify-content:flex-end; gap:.6rem; font-weight:500; color:var(--text)}
-.user-chip .av{width:38px; height:38px; border-radius:50%; background:#e2e8f0; display:grid; place-items:center; overflow:hidden}
-.user-chip .av svg{width:30px; height:30px; margin-top:8px}
+.page-title{font-size:1.6rem !important; font-weight:700; color:var(--text); margin:0; line-height:1.2}
+.page-sub{font-size:1rem !important; color:#1e3a8a; margin:.15rem 0 0}
+.user-chip{display:flex; align-items:center; justify-content:flex-end; gap:.55rem; font-weight:500; font-size:.92rem; color:var(--text)}
+.user-chip .av{width:34px; height:34px; border-radius:50%; background:#e5e7eb; display:grid; place-items:center; flex:none}
+.user-chip .av svg{width:20px; height:20px}
+.user-chip .caret{width:12px; height:12px; color:var(--soft); margin-left:-.2rem}
 
 /* ---------------- cards ---------------- */
 [class*="st-key-card_"]{background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem 1.25rem 1.5rem}
-.card-title{font-size:1.4rem !important; font-weight:700; margin:0}
-.card-title.sm{font-size:1.15rem !important}
+.card-title{font-size:1.2rem !important; font-weight:700; margin:0}
+.card-title.sm{font-size:1.05rem !important}
 .muted{color:var(--soft)}
 
 /* summary stat cards */
-.stat{display:flex; align-items:center; gap:1.6rem; padding:1.3rem 2rem; border-radius:10px; border:1px solid var(--border); position:relative; overflow:hidden; min-height:100px}
-.stat .n{font-size:2rem; font-weight:700; line-height:1}
-.stat .l{font-size:1.1rem; margin-top:.45rem}
-.stat svg.ic{width:46px; height:46px; flex:none}
+.stat{display:flex; align-items:center; gap:1.3rem; padding:0 1.8rem; border-radius:10px; border:1px solid var(--border); position:relative; overflow:hidden; height:96px; box-sizing:border-box}
+.stat .n{font-size:1.6rem; font-weight:700; line-height:1}
+.stat .l{font-size:.95rem; margin-top:.35rem; white-space:nowrap}
+.stat svg.ic{width:38px; height:38px; flex:none}
 .stat.high{background:#fff4f5; border-color:#f8dadd} .stat.high .l{color:var(--red)} .stat.high .ic{color:#ef2b2d}
 .stat.medium{background:#fffaf2; border-color:#f6e6cf} .stat.medium .ic{color:#f97316}
 .stat.low{background:var(--blue-100); border-color:var(--blue-100)} .stat.low .ic{color:var(--blue)}
@@ -66,20 +67,20 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .stat .spark{position:absolute; right:0; bottom:0; width:55%; height:70%; opacity:.55}
 
 /* table */
-.th{font-weight:600; color:var(--text); font-size:.98rem; padding:.5rem 0}
-.td{font-size:1rem; color:var(--text)} .td.id{font-weight:700; font-size:1.08rem} .td.score{font-weight:600; font-size:1.1rem}
+.th{font-weight:600; color:var(--text); font-size:.9rem; padding:.5rem 0}
+.td{font-size:.92rem; color:var(--text)} .td.id{font-weight:700; font-size:.98rem} .td.score{font-weight:600; font-size:1rem}
 [class*="st-key-row_"]{border-bottom:1px solid var(--border); padding:.85rem .75rem; border-radius:0; gap:0}
 [class*="st-key-row_sel_"]{background:var(--blue-50); border:1px solid #3b82f6}
 .table-head{border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:.4rem .75rem}
 
 /* badges */
-.badge{display:inline-block; padding:.3rem 1.05rem; border-radius:999px; font-size:1rem; font-weight:500; white-space:nowrap}
+.badge{display:inline-block; padding:.25rem .9rem; border-radius:999px; font-size:.9rem; font-weight:500; white-space:nowrap}
 .badge.High,.badge.Failed{background:var(--red-50); color:var(--red)}
 .badge.Medium{background:var(--amber-50); color:var(--amber)}
 .badge.Low{background:var(--blue-100); color:var(--blue)}
 .badge.Passed,.badge.Valid{background:var(--green-50); color:#15803d}
 .badge.Pending{background:#eef2f7; color:var(--soft)}
-.badge.outline{border:1px solid #f3a3a3; padding:.35rem 1.9rem; font-size:1.1rem}
+.badge.outline{border:1px solid #f3a3a3; padding:.3rem 1.5rem; font-size:.98rem}
 
 /* buttons (main area) */
 .main .stButton button[data-testid="stBaseButton-secondary"], .stMain .stButton button[data-testid="stBaseButton-secondary"],
@@ -89,14 +90,14 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .stMain .stButton button[data-testid="stBaseButton-primary"]{background:var(--blue); border-color:var(--blue); border-radius:7px; font-weight:500}
 .stMain .stButton button[data-testid="stBaseButton-primary"]:hover{background:var(--blue-600)}
 .stMain .stDownloadButton button{color:var(--text); border-color:#cbd5e1}
-.st-key-inspect_btn button{min-height:58px; padding:0 2rem; color:var(--text) !important; border-color:#cbd5e1 !important}
-.st-key-inspect_btn button p{font-size:1.15rem; font-weight:600; white-space:nowrap}
+.st-key-inspect_btn button{min-height:50px; padding:0 2rem; color:var(--text) !important; border-color:#cbd5e1 !important}
+.st-key-inspect_btn button p{font-size:1rem; font-weight:600; white-space:nowrap}
 .st-key-inspect_btn button [data-testid="stIconMaterial"]{color:var(--blue)}
 
 /* details */
-.kv{display:grid; grid-template-columns:170px 1fr; row-gap:.95rem; font-size:1.05rem; margin:1rem 0}
+.kv{display:grid; grid-template-columns:150px 1fr; row-gap:.8rem; font-size:.95rem; margin:1rem 0}
 .kv b{font-weight:600}
-.sec{font-weight:700; font-size:1.1rem; margin:1.3rem 0 .6rem; display:flex; align-items:center; gap:.4rem}
+.sec{font-weight:700; font-size:1rem; margin:1.3rem 0 .6rem; display:flex; align-items:center; gap:.4rem}
 .sec svg{width:18px; height:18px; color:var(--blue-600)}
 .mitre{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.5rem}
 .chip{border:1px solid #a9c2f2; background:#f3f7ff; border-radius:6px; text-align:center; padding:.45rem .3rem}
@@ -114,7 +115,6 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .breakdown span{background:#f1f5f9; border-radius:6px; padding:.2rem .55rem}
 
 /* dashboard */
-[data-testid="stFileUploaderDropzone"]{background:#fff; border:2px dashed #b7c6e6; border-radius:10px; padding:1.6rem}
 .valid-card{border-radius:10px; padding:1rem 1.25rem; border:1px solid}
 .valid-card.ok{background:#f1fbf5; border-color:#bfe8cf} .valid-card.bad{background:#fff5f5; border-color:#f5c2c7} .valid-card.idle{background:#fff; border-color:var(--border)}
 .valid-head{display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:1.05rem; margin-bottom:.6rem}
@@ -125,18 +125,45 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .empty{text-align:center; padding:3rem 1rem; color:var(--soft)}
 
 /* login */
-.st-key-login_card{background:#fff; border:1px solid var(--border); border-radius:12px; padding:2.2rem 2.2rem 2.4rem; margin-top:12vh; box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.st-key-login_card{width:min(520px, 100%) !important; margin:12vh auto 0; background:#fff; border:1px solid var(--border); border-radius:12px; padding:2rem 2.2rem 2.2rem; box-shadow:0 1px 2px rgba(15,23,42,.04); box-sizing:border-box}
 .st-key-login_card [data-testid="stForm"]{border:none; padding:0}
-.st-key-login_card .stTextInput label p{font-size:1rem; font-weight:500; color:var(--text)}
-.st-key-login_card input{height:46px; background:#fff}
+.st-key-login_card .stTextInput label p{font-size:.95rem; font-weight:500; color:var(--text)}
+.st-key-login_card input{height:44px; background:#fff}
 .st-key-login_card [data-baseweb="input"], .st-key-login_card [data-baseweb="base-input"]{background:#fff; border-color:#d5dbe6; border-radius:7px}
-.st-key-login_card .stFormSubmitButton button p{font-size:1.1rem}
-.st-key-login_card .stFormSubmitButton button{background:var(--blue); color:#fff; border:none; height:48px; border-radius:7px; margin-top:.6rem}
+.st-key-login_card [data-baseweb="input"] button{background:#fff}
+.st-key-login_card .stFormSubmitButton button{background:var(--blue); color:#fff; border:none; height:46px; border-radius:7px; margin-top:.5rem}
+.st-key-login_card .stFormSubmitButton button p{font-size:1rem}
 .st-key-login_card .stFormSubmitButton button:hover{background:var(--blue-600); color:#fff}
-.login-brand{display:flex; align-items:center; gap:.8rem; justify-content:center}
-.login-brand svg{width:46px; height:46px; color:var(--text)}
-.login-brand h1{white-space:nowrap; font-size:1.85rem !important; font-weight:600 !important; margin:0; padding:0 !important; color:var(--text)}
-.login-sub{text-align:center; color:var(--muted); font-size:1.1rem !important; margin:.6rem 0 1.4rem}
+.login-brand{display:flex; align-items:center; gap:.7rem}
+.login-brand svg{width:40px; height:40px; color:var(--text); flex:none}
+.login-brand h1{font-size:1.55rem !important; font-weight:600 !important; margin:0; padding:0 !important; color:var(--text); line-height:1.2}
+.login-sub{color:var(--muted); font-size:.98rem !important; margin:.5rem 0 1.3rem; text-align:center}
+
+/* upload card (Figure 4.12) */
+.st-key-up_drop [data-testid="stFileUploaderDropzone"]{background:#fff; border:2px dashed #b7c6e6; border-radius:10px; padding:1.2rem; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer}
+.st-key-up_drop [data-testid="stFileUploaderDropzone"]::before{order:0; content:""; width:30px; height:36px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M3 1h12l6 6v19H3z' fill='%232563eb'/%3E%3Cpath d='M15 1v6h6' fill='%2393b4f5'/%3E%3Crect x='7' y='13' width='10' height='8' rx='1.5' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain}
+.st-key-up_drop [data-testid="stFileUploaderDropzone"]::after{order:1; content:"Drag and drop JSON file here"; font-weight:600; font-size:.92rem; color:var(--text); margin-top:.6rem}
+.st-key-up_drop [data-testid="stFileUploaderDropzone"] > span{position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; overflow:hidden}
+.st-key-up_drop [data-testid="stFileUploaderDropzoneInstructions"]{order:2; margin:.2rem 0 0}
+.st-key-up_drop [data-testid="stFileUploaderDropzoneInstructions"] span{font-size:0}
+.st-key-up_drop [data-testid="stFileUploaderDropzoneInstructions"] span::after{content:"Supported format: .json"; font-size:.8rem; color:var(--soft)}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"]{background:transparent; border:none; padding:0; min-height:0}
+.st-key-up_browse [data-testid="stFileUploaderDropzoneInstructions"]{display:none}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"] > span{width:100%}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"] button{width:100%; height:46px; background:var(--blue); border:none; color:#fff; border-radius:7px}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"] button:hover{background:var(--blue-600); color:#fff}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"] button p{font-size:0}
+.st-key-up_browse [data-testid="stFileUploaderDropzone"] button p::after{content:"Browse JSON File"; font-size:.95rem; font-weight:500}
+.st-key-up_drop [data-testid="stFileUploader"] > section ~ *, .st-key-up_browse [data-testid="stFileUploader"] > section ~ *,
+.st-key-up_drop [data-testid="stFileUploaderFile"], .st-key-up_browse [data-testid="stFileUploaderFile"]{display:none !important}
+
+/* dashboard helpers (replace inline styles) */
+.card-sub{color:var(--soft); margin:0 0 .6rem}
+.section-title{font-size:1.05rem !important; font-weight:700; margin:0 0 .6rem}
+.valid-head .valid-item{margin:0}
+.valid-head .file-name{font-weight:400; color:var(--soft)}
+.issues.compact{margin-top:.8rem}
+.or.inline{min-height:0}
 </style>
 """
 

@@ -10,8 +10,7 @@ LOCK_SECONDS = 60
 
 
 def render() -> None:
-    _, mid, _ = st.columns([1, 1.25, 1])
-    with mid, st.container(key="login_card"):
+    with st.container(key="login_card"):
         md(f'<div class="login-brand">{ICON["shield"]}<h1>Agentic Security Analyst</h1></div>'
            '<p class="login-sub">Sign in to access your security risk portal</p>')
 

@@ -28,7 +28,8 @@ ICON = {
     "shield": _svg('<path d="M12 2.5 4 5.5v6c0 5 3.4 8.9 8 10 4.6-1.1 8-5 8-10v-6z"/>'
                    '<path d="M12 5.2 6.6 7.3v4.3c0 3.5 2.3 6.3 5.4 7.2 3.1-.9 5.4-3.7 5.4-7.2V7.3z" stroke-width="1.2"/>'
                    '<rect x="9.4" y="11" width="5.2" height="4.2" rx=".7"/><path d="M10.5 11V9.8a1.5 1.5 0 0 1 3 0V11"/>'),
-    "user": _svg('<circle cx="12" cy="8" r="4.2" fill="#1f2937"/><path d="M3.5 22c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z" fill="#1f2937"/>', 'stroke="none"'),
+    "user": _svg('<circle cx="12" cy="7.5" r="4.5" fill="#1f2937"/><path d="M3 21.5c0-4.8 4-7.8 9-7.8s9 3 9 7.8z" fill="#1f2937"/>', 'stroke="none"'),
+    "caret": _svg('<path d="m6 9 6 6 6-6" stroke-width="2.4"/>', 'class="caret"'),
     "warn": _svg('<path d="M12 2.5 1.5 21h21z" fill="currentColor" stroke="none"/><path d="M12 9v6" stroke="#fff" stroke-width="2.2"/>'
                  '<circle cx="12" cy="18" r="1.2" fill="#fff" stroke="none"/>', 'class="ic"'),
     "network": _svg('<path d="M12 5 5.5 17.5M12 5l6.5 12.5M5.5 18h13" stroke-width="2"/><circle cx="12" cy="5" r="3" fill="currentColor"/>'
@@ -74,7 +75,7 @@ def page_header(title: str, subtitle: str) -> None:
         md(f'<p class="page-title">{esc(title)}</p><p class="page-sub">{esc(subtitle)}</p>')
     with right:
         md(f'<div class="user-chip"><span class="av">{ICON["user"]}</span>'
-           f'{esc(st.session_state.admin_id or "Admin")}<span class="muted">▾</span></div>')
+            f'{esc(st.session_state.admin_id or "Admin")}{ICON["caret"]}</div>')
     st.write("")
 
 
@@ -109,3 +110,47 @@ document.getElementById('b').onclick = async () => {{
   const t = document.getElementById('t'); t.textContent = 'Copied!'; setTimeout(() => t.textContent = {json.dumps(label)}, 1500);
 }};
 </script>""", height=height)
+
+
+# ------------------------------------------------------------------ dashboard pieces
+def time_ago(ts) -> str:
+    """'Just now', '5 min ago', '2 h ago' or a date."""
+    from datetime import datetime
+
+    if ts is None:
+        return "Never"
+    secs = int((datetime.now() - ts).total_seconds())
+    if secs < 60:
+        return "Just now"
+    if secs < 3600:
+        return f"{secs // 60} min ago"
+    if secs < 86400:
+        return f"{secs // 3600} h ago"
+    return ts.strftime("%d %b %Y")
+
+
+def is_valid(v: dict | None) -> bool:
+    return bool(v and v["format_ok"] and v["fields_ok"] and v["types_ok"])
+
+
+def validation_card(v: dict | None, file_name: str | None) -> None:
+    """The JSON Validation box: three checks plus any error messages."""
+    labels = ["JSON format correct", "Required fields found", "Data types validated"]
+    if v is None:
+        cls, head, states = "idle", badge("Pending"), ["idle"] * 3
+    else:
+        cls = "ok" if is_valid(v) else "bad"
+        head = badge("Valid" if is_valid(v) else "Failed")
+        states = ["ok" if v[k] else "bad" for k in ("format_ok", "fields_ok", "types_ok")]
+
+    icon = {"ok": ICON["check"], "bad": ICON["cross"], "idle": ICON["dot"]}
+    name = f' <span class="file-name">· {esc(file_name)}</span>' if file_name else ""
+    rows = "".join(f'<div class="valid-item {s}">{icon[s]}{t}</div>' for s, t in zip(states, labels))
+    errors = ""
+    if v is not None and v["errors"]:
+        items = "".join(f"<li>{esc(e)}</li>" for e in v["errors"][:8])
+        errors = f'<div class="issues compact"><b>Validation errors</b><ul>{items}</ul></div>'
+
+    md(f'<div class="valid-card {cls}">'
+       f'<div class="valid-head"><span class="valid-item {cls}">{icon[cls]}JSON Validation{name}</span>{head}</div>'
+       f'{rows}{errors}</div>')
