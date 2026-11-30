@@ -10,7 +10,6 @@ def _load(raw: bytes, name: str) -> None:
     st.session_state.validation = services.validate_json(raw)
     st.session_state.dataset_name = name
 
-
 def _upload_card() -> None:
     with st.container(key="card_upload"):
         md('<p class="card-title sm">Upload Attack Path JSON</p>'
