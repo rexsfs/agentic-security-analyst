@@ -134,14 +134,15 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .st-key-login_card .stFormSubmitButton button{background:var(--blue); color:#fff; border:none; height:46px; border-radius:7px; margin-top:.5rem}
 .st-key-login_card .stFormSubmitButton button p{font-size:1rem}
 .st-key-login_card .stFormSubmitButton button:hover{background:var(--blue-600); color:#fff}
-.login-brand{display:flex; align-items:center; justify-content:center; gap:.7rem}
 .login-brand svg{width:40px; height:40px; color:var(--text); flex:none}
-.login-brand h1{font-size:1.55rem !important; font-weight:600 !important; margin:0; padding:0 !important; color:var(--text); line-height:1.2}
+.login-brand{display:flex; align-items:center; justify-content:center; gap:.7rem; margin-bottom:.4rem}
+.login-title{font-size:1.55rem; font-weight:600; color:var(--text); line-height:1.2}
+.login-sub{color:var(--muted); font-size:.98rem !important; margin:0 0 1.6rem; text-align:center}
 .st-key-login_card [data-testid="InputInstructions"]{display:none !important}
 .st-key-login_card input::-ms-reveal, .st-key-login_card input::-ms-clear{display:none}
 .st-key-login_card [data-baseweb="input"]:focus-within{border-color:var(--blue) !important}
 
-/* upload card (Figure 4.12) */
+/* upload card */
 .st-key-up_drop [data-testid="stFileUploaderDropzone"]{background:#fff; border:2px dashed #b7c6e6; border-radius:10px; padding:1.2rem; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer}
 .st-key-up_drop [data-testid="stFileUploaderDropzone"]::before{order:0; content:""; width:30px; height:36px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Cpath d='M3 1h12l6 6v19H3z' fill='%232563eb'/%3E%3Cpath d='M15 1v6h6' fill='%2393b4f5'/%3E%3Crect x='7' y='13' width='10' height='8' rx='1.5' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat center/contain}
 .st-key-up_drop [data-testid="stFileUploaderDropzone"]::after{order:1; content:"Drag and drop JSON file here"; font-weight:600; font-size:.92rem; color:var(--text); margin-top:.6rem}
