@@ -1,12 +1,9 @@
 from datetime import datetime
-from pathlib import Path
 
 import streamlit as st
 
 from ui import services, state
 from ui.components import ICON, badge, esc, md, page_header, stat_card
-
-SAMPLE = Path(__file__).resolve().parents[2] / "data" / "sample_attack_paths.json"
 
 
 def _time_ago(ts: datetime | None) -> str:
@@ -61,20 +58,10 @@ def render() -> None:
     with st.container(key="card_upload"):
         md('<p class="card-title sm">Upload Attack Path JSON</p>'
            '<p class="muted" style="margin:0 0 .6rem">Select a JSON dataset from the Attack Path Discovery Engine</p>')
-        c1, c2, c3 = st.columns([5, 1, 4], vertical_alignment="center")
-        with c1:
-            up = st.file_uploader("Drag and drop JSON file here", type=["json"], label_visibility="collapsed")
-            if up is not None and st.session_state.get("_last_upload") != (up.name, up.size):
-                st.session_state["_last_upload"] = (up.name, up.size)
-                _load(up.getvalue(), up.name)
-        with c2:
-            md('<div class="or">or</div>')
-        with c3:
-            if st.button("Use Sample Dataset", icon=":material/folder_open:", type="primary", width="stretch"):
-                st.session_state["_last_upload"] = None
-                _load(SAMPLE.read_bytes(), SAMPLE.name)
-            md('<p class="muted" style="text-align:center;font-size:.85rem;margin-top:.4rem">'
-               'Mock dataset for development and demo</p>')
+        up = st.file_uploader("Drag and drop JSON file here", type=["json"], label_visibility="collapsed")
+        if up is not None and st.session_state.get("_last_upload") != (up.name, up.size):
+            st.session_state["_last_upload"] = (up.name, up.size)
+            _load(up.getvalue(), up.name)
 
     st.write("")
     _validation_card()
@@ -88,9 +75,12 @@ def render() -> None:
             status.update(label="Analysis complete", state="complete")
         st.session_state.analysis = results
         st.session_state.last_analysis = datetime.now()
-        st.session_state.selected_path = results[0]["path_id"]
-        st.session_state.selected_script = results[0]["script"]["script_id"]
-        state.go("attack_paths")
+        if results:
+            st.session_state.selected_path = results[0]["path_id"]
+            st.session_state.selected_script = results[0]["script"]["script_id"]
+            state.go("attack_paths")
+        st.warning("The analysis returned no attack paths. The backend is not connected yet "
+                   "(see run_analysis in ui/services.py).")
 
     # ---- summary
     st.write("")

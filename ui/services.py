@@ -1,10 +1,6 @@
 from __future__ import annotations
 
-import copy
 import json
-import time
-
-from ui.mock_data import MOCK_RESULTS
 
 # Demo login for the frontend only. Remove when Neo4j login is done.
 DEMO_ADMIN_ID = "admin"
@@ -52,14 +48,25 @@ def validate_json(raw: bytes) -> dict:
 
 def run_analysis(data: dict, progress=lambda msg: None) -> list[dict]:
     """Run risk scoring, LLM explanation, MITRE mapping and script generation.
-    Returns a list of attack paths sorted by score (highest first), each shaped
-    like the items in ui/mock_data.py.
 
-    TODO (backend): call your real pipeline here (risk score -> Groq -> MITRE ->
-    remediation + validation) and return the results in the same shape.
+    Must return a list sorted by score (highest first). Each item:
+    {
+        "path_id": "AP-001",
+        "nodes": ["User", "Web Server", "Database"],
+        "score": 92.5,
+        "level": "High",                       # High / Medium / Low
+        "explanation": "...",                  # from Groq
+        "impact": "Data breach, service disruption",
+        "mitre": [{"tactic_id": "TA0001", "tactic_name": "Initial Access", "technique_id": "T1190"}],
+        "script": {
+            "script_id": "RS-001",
+            "language": "PowerShell",          # or "Firewall CLI"
+            "checks": {"Syntax": True, "Parameter": True, "Safety": True},
+            "issues": [],                      # reasons a check failed
+            "code": "Stop-Service ...",
+        },
+    }
+
+    TODO (backend): call your real pipeline here. Use progress("...") to show steps.
     """
-    for step in ("Calculating contextual risk scores", "Generating LLM risk explanations",
-                 "Mapping MITRE ATT&CK techniques", "Generating and validating remediation scripts"):
-        progress(step)
-        time.sleep(0.4)  # fake work so the progress box is visible
-    return sorted(copy.deepcopy(MOCK_RESULTS), key=lambda r: r["score"], reverse=True)
+    return []
