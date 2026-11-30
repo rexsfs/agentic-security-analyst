@@ -11,8 +11,7 @@ LOCK_SECONDS = 60
 
 def render() -> None:
     with st.container(key="login_card"):
-        md(f'<div class="login-brand">{ICON["shield"]}<h1>Agentic Security Analyst</h1></div>'
-           '<p class="login-sub">Sign in to access your security risk portal</p>')
+        md(f'<div class="login-brand">{ICON["shield"]}<h1>Agentic Security Analyst</h1></div>')
 
         with st.form("login_form", border=False):
             admin_id = st.text_input("Administrator ID", autocomplete="username")
