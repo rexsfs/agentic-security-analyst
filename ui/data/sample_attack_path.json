@@ -1,0 +1,39 @@
+[
+    {
+        "attack_path_id": "AP-8842",
+        "status": "Target Compromised",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Web_Front_02", "exploited_cve": "CVE-2019-0708"},
+            {"step": 2, "source_ip": "192.168.1.11", "target_host": "Domain_Controller", "exploited_cve": "CVE-2020-1472"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8843",
+        "status": "Target Compromised",
+        "total_hops": 3,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "VPN_Gateway", "exploited_cve": "CVE-2018-13379"},
+            {"step": 2, "source_ip": "10.0.99.10", "target_host": "File_Server_01", "exploited_cve": "CVE-2017-0144"},
+            {"step": 3, "source_ip": "10.0.2.15", "target_host": "SQL_Database_01", "exploited_cve": "CVE-2020-0796"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8844",
+        "status": "Partial Access",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Web_Front_01", "exploited_cve": "CVE-2021-41773"},
+            {"step": 2, "source_ip": "192.168.1.10", "target_host": "App_Server_01", "exploited_cve": "CVE-2016-2183"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8845",
+        "status": "Attempted",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "192.168.1.50", "target_host": "Jump_Host_02", "exploited_cve": "CVE-2023-48795"},
+            {"step": 2, "source_ip": "10.0.3.8", "target_host": "Backup_Server", "exploited_cve": "CVE-2023-48795"}
+        ]
+    }
+]

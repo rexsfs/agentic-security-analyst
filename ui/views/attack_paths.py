@@ -16,7 +16,7 @@ def empty_state() -> None:
 
 
 def _table(results: list[dict], selected: str) -> None:
-    widths = [1.1, 2.3, 1.1, 1.1, 1]
+    widths = [1.1, 2.2, 0.9, 1.1, 1.1]
     with st.container(key="card_paths"):
         md('<p class="card-title" style="margin-bottom:1rem">Prioritised Attack Paths</p>')
         with st.container(key="table_head"):
@@ -26,7 +26,7 @@ def _table(results: list[dict], selected: str) -> None:
             pid = r["path_id"]
             with st.container(key=f"row_{'sel' if pid == selected else 'n'}_{pid}"):
                 c = st.columns(widths, vertical_alignment="center")
-                c[0].markdown(f'<div class="td id">{esc(pid)}</div>', unsafe_allow_html=True)
+                c[0].markdown(f'<div class="td id" style="white-space:nowrap">{esc(pid)}</div>', unsafe_allow_html=True)
                 c[1].markdown(f'<div class="td">{esc(ARROW.join(r["nodes"]))}</div>', unsafe_allow_html=True)
                 c[2].markdown(f'<div class="td score">{r["score"]}</div>', unsafe_allow_html=True)
                 c[3].markdown(badge(r["level"]), unsafe_allow_html=True)

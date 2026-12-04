@@ -50,8 +50,7 @@ def _start_button() -> None:
         st.session_state.selected_path = results[0]["path_id"]
         st.session_state.selected_script = results[0]["script"]["script_id"]
         state.go("attack_paths")
-    st.warning("The analysis returned no attack paths. The backend is not connected yet "
-               "(see run_analysis in ui/services.py).")
+        st.warning("The analysis found no attack paths in this file. Check the attack_paths list in your JSON.")
 
 
 def _summary() -> None:
