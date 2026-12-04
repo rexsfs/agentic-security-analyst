@@ -167,6 +167,20 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .valid-head .file-name{font-weight:400; color:var(--soft)}
 .issues.compact{margin-top:.8rem}
 .or.inline{min-height:0}
+
+/* ---------------- narrow windows (laptop / half screen) ---------------- */
+@media (max-width: 1300px){
+  /* stack the table card above the details card */
+  [data-testid="stHorizontalBlock"]:has(.st-key-card_paths),
+  [data-testid="stHorizontalBlock"]:has(.st-key-card_scripts){flex-wrap:wrap !important; gap:1rem !important}
+  [data-testid="stHorizontalBlock"]:has(.st-key-card_paths) > [data-testid="stColumn"],
+  [data-testid="stHorizontalBlock"]:has(.st-key-card_scripts) > [data-testid="stColumn"]{width:100% !important; flex:1 1 100% !important; min-width:100% !important}
+  /* smaller stat cards so the labels fit */
+  .stat{padding:0 1rem; gap:.8rem}
+  .stat svg.ic{width:30px; height:30px}
+}
+.th, .td{word-break:normal; overflow-wrap:normal}
+.stMain .stButton button p, .stMain .stDownloadButton button p{white-space:nowrap}
 </style>
 """
 
