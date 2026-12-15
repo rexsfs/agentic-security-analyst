@@ -1,0 +1,60 @@
+[
+    {
+        "attack_path_id": "AP-8842",
+        "status": "Target Compromised",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Web_Front_02", "exploited_cve": "CVE-2019-0708"},
+            {"step": 2, "source_ip": "192.168.1.11", "target_host": "Domain_Controller", "exploited_cve": "CVE-2020-1472"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8843",
+        "status": "Target Compromised",
+        "total_hops": 3,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Jump_Admin_01", "exploited_cve": "CVE-2018-13379"},
+            {"step": 2, "source_ip": "10.0.99.10", "target_host": "File_Server_01", "exploited_cve": "CVE-2017-0144"},
+            {"step": 3, "source_ip": "10.0.0.40", "target_host": "SQL_Database_01", "exploited_cve": "CVE-2020-0796"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8844",
+        "status": "Partial Access",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Web_Front_01", "exploited_cve": "CVE-2016-2183"},
+            {"step": 2, "source_ip": "192.168.1.10", "target_host": "App_Server_01", "exploited_cve": "CVE-2023-48795"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8845",
+        "status": "Attempted",
+        "total_hops": 4,
+        "path_sequence": [
+            {"step": 1, "source_ip": "192.168.1.50", "target_host": "Guest_PC_01", "exploited_cve": "CVE-2008-5161"},
+            {"step": 2, "source_ip": "192.168.1.51", "target_host": "Kiosk_01", "exploited_cve": "CVE-2008-5161"},
+            {"step": 3, "source_ip": "192.168.1.52", "target_host": "Lobby_Display", "exploited_cve": "CVE-2008-5161"},
+            {"step": 4, "source_ip": "192.168.1.53", "target_host": "Print_Server_01", "exploited_cve": "CVE-2008-5161"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8846",
+        "status": "Target Compromised",
+        "total_hops": 1,
+        "target_criticality": "Medium",
+        "privilege": "Administrator",
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "Mail_Server_01", "exploited_cve": "CVE-2021-26855"}
+        ]
+    },
+    {
+        "attack_path_id": "AP-8847",
+        "status": "Target Compromised",
+        "total_hops": 2,
+        "path_sequence": [
+            {"step": 1, "source_ip": "External_Attacker", "target_host": "HR_Laptop_01", "exploited_cve": "CVE-2022-30190"},
+            {"step": 2, "source_ip": "10.0.0.60", "target_host": "File_Server_01", "exploited_cve": "CVE-2017-0144"}
+        ]
+    }
+]

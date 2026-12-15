@@ -1,7 +1,7 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
-from ui.components import ICON, badge, copy_button, esc, md, page_header
+from ui.components import ICON, badge, esc, md, page_header
 from ui.views.attack_paths import ARROW, empty_state
 
 
@@ -17,7 +17,7 @@ def _code_card(r: dict) -> None:
     components.html(f"""
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
- body{{margin:0}} .card{{background:#0b1220;border-radius:6px;overflow:hidden;border:1px solid #1e293b;height:{height - 6}px;display:flex;flex-direction:column}}
+ body{{margin:0}} .card{{background:#0b1220;border-radius:6px;overflow:hidden;border:1px solid #1e293b;height:{height}px;box-sizing:border-box;display:flex;flex-direction:column}}
  .hd{{background:#1e293b;display:flex;justify-content:space-between;align-items:center;padding:8px 10px 8px 14px;
       font:500 15px Inter,sans-serif;color:#f1f5f9}}
  .hd span{{display:flex;align-items:center;gap:10px}}
@@ -69,15 +69,20 @@ def _details(r: dict) -> None:
     passed = all(s["checks"].values())
     ext = "ps1" if s["language"] == "PowerShell" else "sh"
     with st.container(key="card_script_details"):
-        h, c1, c2 = st.columns([2.2, 1, 1.2], vertical_alignment="center")
+        h, c2 = st.columns([2.7, 1.1], vertical_alignment="center")
         h.markdown('<p class="card-title">Script Details</p>', unsafe_allow_html=True)
-        with c1:
-            copy_button(s["code"], height=46)
         with c2:
             st.download_button("Download", data=s["code"], file_name=f"{s['script_id']}.{ext}", mime="text/plain",
                                icon=":material/download:", width="stretch", disabled=not passed,
                                help=None if passed else "Only scripts that pass validation can be downloaded")
 
+        tries = s.get("attempts", 1)
+        if tries == 1:
+            attempts = "1 of 3 · passed first time" if passed else "1 of 3"
+        elif passed:
+            attempts = f"{tries} of 3 · corrected by the agent after validation errors"
+        else:
+            attempts = f"{tries} of 3 · still failing after {tries} attempts"
         checks = "".join(
             f'<span class="check {"ok" if ok else "bad"}">{name} Check{ICON["check" if ok else "cross"]}</span>'
             for name, ok in s["checks"].items())
@@ -85,14 +90,18 @@ def _details(r: dict) -> None:
         <div class="kv" style="grid-template-columns:150px 1fr;align-items:center">
         <b>Script ID</b><span>{esc(s["script_id"])}</span>
         <b>Related Path</b><span>{esc(r["path_id"])} ({esc(ARROW.join(r["nodes"]))})</span>
+        <b>Attempts</b><span>{attempts}</span>
         <b>Validation</b><div class="checks">{checks}</div></div>
         """)
         _code_card(r)
+        issues = ""
         if s["issues"]:
-            md('<div class="issues"><b>This script failed validation and is not presented as a validated script.</b><ul>'
-               + "".join(f"<li>{esc(i)}</li>" for i in s["issues"]) + "</ul></div>")
-        md(f'<div class="note">{ICON["info"]}<span>Note: Please review the script before deployment. '
-           'Scripts are not automatically executed.</span></div>')
+            issues = ('<div class="issues" style="margin:0"><b>This script failed validation and is not presented '
+                      'as a validated script.</b><ul>'
+                      + "".join(f"<li>{esc(i)}</li>" for i in s["issues"]) + "</ul></div>")
+        note = (f'<div class="note" style="margin:0">{ICON["info"]}<span>Note: Please review the script before '
+                'deployment. Scripts are not automatically executed.</span></div>')
+        md(f'<div style="display:flex;flex-direction:column;gap:.75rem;margin-top:-.4rem">{issues}{note}</div>')
 
 
 def render() -> None:

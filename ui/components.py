@@ -75,7 +75,7 @@ def page_header(title: str, subtitle: str) -> None:
         md(f'<p class="page-title">{esc(title)}</p><p class="page-sub">{esc(subtitle)}</p>')
     with right:
         md(f'<div class="user-chip"><span class="av">{ICON["user"]}</span>'
-            f'{esc(st.session_state.admin_id or "Admin")}{ICON["caret"]}</div>')
+                f'{esc(st.session_state.admin_id or "Admin")}</div>')
     st.write("")
 
 

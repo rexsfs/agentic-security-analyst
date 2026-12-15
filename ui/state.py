@@ -20,6 +20,8 @@ DEFAULTS = {
     "last_analysis": None,     # datetime
     "selected_path": None,     # path_id
     "selected_script": None,   # script_id
+    "last_active": 0.0,        # for the 15-minute inactivity timeout (NFR05)
+    "logout_reason": None,
 }
 
 
@@ -33,7 +35,10 @@ def go(page: str) -> None:
     st.rerun()
 
 
-def logout() -> None:
+def logout(reason: str | None = None) -> None:
+    lock_until = st.session_state.get("lock_until", 0.0)
     for key in list(st.session_state.keys()):
         del st.session_state[key]
+    st.session_state.logout_reason = reason
+    st.session_state.lock_until = lock_until     # logging out must not clear a lockout
     st.rerun()

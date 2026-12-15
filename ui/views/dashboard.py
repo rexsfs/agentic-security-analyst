@@ -10,10 +10,11 @@ def _load(raw: bytes, name: str) -> None:
     st.session_state.validation = services.validate_json(raw)
     st.session_state.dataset_name = name
 
+
 def _upload_card() -> None:
     with st.container(key="card_upload"):
         md('<p class="card-title sm">Upload Attack Path JSON</p>'
-           '<p class="card-sub">Select a JSON dataset from the Attack Path Discovery Engine</p>')
+           '<p class="card-sub">Select a JSON File</p>')
 
         # The uploaders get a new key after each upload so they reset to their empty look.
         ver = st.session_state.get("_upload_ver", 0)
@@ -27,11 +28,24 @@ def _upload_card() -> None:
             browsed = st.file_uploader("Browse JSON File", type=["json"],
                                        label_visibility="collapsed", key=f"file_browse_{ver}")
 
+        if st.session_state.dataset_name:
+            _show_file_in_dropzone(st.session_state.dataset_name)
+
         up = dropped or browsed
         if up is not None:
             _load(up.getvalue(), up.name)
             st.session_state["_upload_ver"] = ver + 1
             st.rerun()
+
+
+def _show_file_in_dropzone(name: str) -> None:
+    """After an upload, show the file name inside the drag-and-drop box."""
+    safe = "".join(ch for ch in name if ch not in '<>"\\\n')
+    md(f"""<style>
+    .st-key-up_drop [data-testid="stFileUploaderDropzone"]{{border-color:#86d9a8; background:#f2fbf6}}
+    .st-key-up_drop [data-testid="stFileUploaderDropzone"]::after{{content:"{safe}"; color:#15803d}}
+    .st-key-up_drop [data-testid="stFileUploaderDropzoneInstructions"] span::after{{content:"Drop another file to replace"}}
+    </style>""")
 
 
 def _start_button() -> None:
@@ -50,7 +64,7 @@ def _start_button() -> None:
         st.session_state.selected_path = results[0]["path_id"]
         st.session_state.selected_script = results[0]["script"]["script_id"]
         state.go("attack_paths")
-        st.warning("The analysis found no attack paths in this file. Check the attack_paths list in your JSON.")
+    st.warning("The analysis found no attack paths in this file. Check the attack_paths list in your JSON.")
 
 
 def _summary() -> None:

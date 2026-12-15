@@ -139,6 +139,10 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 .login-title{font-size:1.55rem; font-weight:600; color:var(--text); line-height:1.2}
 .login-sub{color:var(--muted); font-size:.98rem !important; margin:0 0 1.6rem; text-align:center}
 .st-key-login_card [data-testid="InputInstructions"]{display:none !important}
+.st-key-login_card input{color:var(--text) !important; -webkit-text-fill-color:var(--text) !important; caret-color:var(--text)}
+.st-key-login_card input::placeholder{color:#94a3b8 !important; -webkit-text-fill-color:#94a3b8 !important}
+.st-key-login_card [data-baseweb="input"] > div, .st-key-login_card [data-baseweb="input"] button{background:#fff !important; color:var(--soft) !important}
+.st-key-login_card [data-baseweb="input"] button:hover{color:var(--text) !important}
 .st-key-login_card input::-ms-reveal, .st-key-login_card input::-ms-clear{display:none}
 .st-key-login_card [data-baseweb="input"]:focus-within{border-color:var(--blue) !important}
 
@@ -181,12 +185,33 @@ section[data-testid="stSidebar"] .st-key-sb_bottom{position:fixed; bottom:1.5rem
 }
 .th, .td{word-break:normal; overflow-wrap:normal}
 .stMain .stButton button p, .stMain .stDownloadButton button p{white-space:nowrap}
+/* ---------------- table cell alignment ---------------- */
+[class*="st-key-row_"] [data-testid="stMarkdownContainer"],
+.st-key-table_head [data-testid="stMarkdownContainer"]{margin-bottom:0 !important}
+[class*="st-key-row_"] [data-testid="stMarkdownContainer"] > *,
+.st-key-table_head [data-testid="stMarkdownContainer"] > *{margin:0 !important}
+[class*="st-key-row_"] [data-testid="stHorizontalBlock"],
+.st-key-table_head [data-testid="stHorizontalBlock"]{align-items:center !important}
+.st-key-table_head{padding:0 .75rem; border-bottom:1px solid var(--border)}
+.td{line-height:1.45}
+[class*="st-key-row_"] .badge{padding:.25rem .7rem; font-size:.85rem}
+/* centre Score / Level / Status / Action columns */
+[class*="st-key-row_"] [data-testid="stColumn"]:nth-child(n+3),
+.st-key-table_head [data-testid="stColumn"]:nth-child(n+3) .th{text-align:center}
+[class*="st-key-row_"] [data-testid="stColumn"]:nth-child(n+3) [data-testid="stElementContainer"],
+[class*="st-key-row_"] [data-testid="stColumn"]:nth-child(n+3) [data-testid="stMarkdownContainer"],
+.st-key-table_head [data-testid="stColumn"]:nth-child(n+3) [data-testid="stElementContainer"]{width:100% !important}
+[class*="st-key-row_"] [data-testid="stColumn"]:nth-child(n+3) .td,
+[class*="st-key-row_"] [data-testid="stColumn"]:nth-child(n+3) [data-testid="stMarkdownContainer"]{text-align:center}
 </style>
 """
 
 LOGIN_ONLY_CSS = """
 <style>
 section[data-testid="stSidebar"]{display:none !important}
+/* always put the login box in the exact middle of the window */
+.st-key-login_card{position:fixed !important; top:50%; left:50%; transform:translate(-50%, -50%);
+  margin:0 !important; width:min(520px, calc(100vw - 32px)) !important; max-height:calc(100vh - 32px); overflow-y:auto; z-index:10}
 </style>
 """
 
