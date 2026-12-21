@@ -11,8 +11,6 @@ NAV = [
 DEFAULTS = {
     "authenticated": False,
     "admin_id": None,
-    "failed_logins": 0,
-    "lock_until": 0.0,
     "page": "dashboard",
     "validation": None,        # dict from services.validate_json
     "dataset_name": None,
@@ -36,9 +34,7 @@ def go(page: str) -> None:
 
 
 def logout(reason: str | None = None) -> None:
-    lock_until = st.session_state.get("lock_until", 0.0)
     for key in list(st.session_state.keys()):
         del st.session_state[key]
     st.session_state.logout_reason = reason
-    st.session_state.lock_until = lock_until     # logging out must not clear a lockout
     st.rerun()

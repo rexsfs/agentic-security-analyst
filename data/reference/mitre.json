@@ -1,0 +1,36 @@
+{
+  "techniques": {
+    "T1190": {"TA0001": "Initial Access"},
+    "T1133": {"TA0001": "Initial Access"},
+    "T1566": {"TA0001": "Initial Access"},
+    "T1078": {
+      "TA0001": "Initial Access",
+      "TA0003": "Persistence",
+      "TA0004": "Privilege Escalation",
+      "TA0008": "Lateral Movement"
+    },
+    "T1210": {"TA0008": "Lateral Movement"},
+    "T1021": {"TA0008": "Lateral Movement"},
+    "T1550": {"TA0008": "Lateral Movement"},
+    "T1068": {"TA0004": "Privilege Escalation"},
+    "T1059": {"TA0002": "Execution"},
+    "T1203": {"TA0002": "Execution"},
+    "T1003": {"TA0006": "Credential Access"},
+    "T1110": {"TA0006": "Credential Access"},
+    "T1558": {"TA0006": "Credential Access"},
+    "T1098": {"TA0003": "Persistence"},
+    "T1046": {"TA0007": "Discovery"},
+    "T1083": {"TA0007": "Discovery"},
+    "T1071": {"TA0011": "Command and Control"},
+    "T1041": {"TA0010": "Exfiltration"},
+    "T1486": {"TA0040": "Impact"},
+    "T1498": {"TA0040": "Impact"},
+    "T1499": {"TA0040": "Impact"}
+  },
+  "fallback_rules": {
+    "initial_access": {"technique_id": "T1190", "tactic_id": "TA0001"},
+    "lateral_movement": {"technique_id": "T1210", "tactic_id": "TA0008"},
+    "privesc": {"technique_id": "T1068", "tactic_id": "TA0004"},
+    "high_privilege": {"technique_id": "T1078", "tactic_id": "TA0004"}
+  }
+}

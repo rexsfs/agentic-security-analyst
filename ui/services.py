@@ -1,9 +1,3 @@
-"""The ONLY place the frontend talks to the backend (backend/ package).
-
-login()          -> backend.auth      (Neo4j + bcrypt, or demo account)
-validate_json()  -> checks below      (format, required fields, data types)
-run_analysis()   -> backend.risk + backend.agent
-"""
 from __future__ import annotations
 
 import json
@@ -16,13 +10,19 @@ STEP_FIELDS = ("step", "source_ip", "target_host", "exploited_cve")
 CVE_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$", re.IGNORECASE)
 
 
-def login(admin_id: str, password: str) -> bool:
-    """Return True if the administrator may sign in (bcrypt check, Neo4j if configured)."""
+def login(admin_id: str, password: str) -> dict:
+    """Authenticate an administrator directly against Neo4j + bcrypt."""
     try:
-        return auth.verify_login(admin_id, password)
-    except Exception as exc:  # noqa: BLE001 - e.g. Neo4j not running
-        print(f"[login] {exc}")
-        return False
+        return auth.authenticate(admin_id, password)
+    except ValueError as exc:
+        return {"ok": False, "locked": False, "message": f"Configuration error: {exc}"}
+    except Exception as exc:  # noqa: BLE001
+        print(f"[login] Neo4j error: {exc}")
+        return {
+            "ok": False,
+            "locked": False,
+            "message": "Cannot connect to Neo4j. Check that Neo4j is running and your .env credentials are correct.",
+        }
 
 
 def validate_json(raw: bytes) -> dict:
@@ -60,7 +60,7 @@ def validate_json(raw: bytes) -> dict:
     result["fields_ok"] = not missing
     result["errors"] += [f"Missing field: {m}" for m in missing]
 
-    # 3. Data types
+    # 3. Data types & consistency (duplicate IDs, total_hops, step numbering)
     wrong = _wrong_types(paths)
     result["types_ok"] = result["fields_ok"] and not wrong
     result["errors"] += wrong
@@ -82,31 +82,64 @@ def _as_path_list(data):
 
 def _wrong_types(paths: list) -> list[str]:
     errors = []
+    seen_ids: set[str] = set()
     for i, p in enumerate(paths):
         if not isinstance(p, dict):
             errors.append(f"Invalid value at path {i + 1}: expected an object")
             continue
-        name = p.get("attack_path_id", f"path {i + 1}")
-        if "attack_path_id" in p and not isinstance(p["attack_path_id"], str):
-            errors.append(f"Invalid value at {name}.attack_path_id: expected text")
-        if "total_hops" in p and (isinstance(p["total_hops"], bool) or not isinstance(p["total_hops"], int)):
-            errors.append(f"Invalid value at {name}.total_hops: expected a whole number")
+
+        raw_id = p.get("attack_path_id")
+        name = raw_id if isinstance(raw_id, str) and raw_id.strip() else f"path {i + 1}"
+
+        if "attack_path_id" in p:
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                errors.append(f"Invalid value at path {i + 1}.attack_path_id: expected non-empty text")
+            else:
+                norm_id = raw_id.strip().upper()
+                if norm_id in seen_ids:
+                    errors.append(f"Duplicate attack_path_id '{raw_id.strip()}' at path {i + 1}")
+                else:
+                    seen_ids.add(norm_id)
+
+        if "status" in p and not isinstance(p["status"], str):
+            errors.append(f"Invalid value at {name}.status: expected text")
+
+        hops = p.get("total_hops")
+        hops_is_int = "total_hops" in p and not isinstance(hops, bool) and isinstance(hops, int)
+        if "total_hops" in p and (not hops_is_int or hops < 1):
+            errors.append(f"Invalid value at {name}.total_hops: expected a positive whole number")
+
         crit = p.get("target_criticality", p.get("criticality"))
         if crit is not None and (isinstance(crit, bool) or not isinstance(crit, (int, float, str))):
             errors.append(f"Invalid value at {name}.target_criticality: expected 1-100 or High/Medium/Low")
+
         if "privilege" in p and not isinstance(p["privilege"], str):
             errors.append(f"Invalid value at {name}.privilege: expected text")
+
         seq = p.get("path_sequence")
         if "path_sequence" in p and (not isinstance(seq, list) or not seq):
             errors.append(f"Invalid value at {name}.path_sequence: expected a non-empty list")
             continue
+
+        if hops_is_int and hops >= 1 and isinstance(seq, list) and seq and hops != len(seq):
+            errors.append(
+                f"Invalid value at {name}.total_hops: expected {len(seq)} to match path_sequence length (got {hops})"
+            )
+
+        seen_steps: set[int] = set()
         for j, s in enumerate(seq or []):
             where = f"{name}.path_sequence[{j}]"
             if not isinstance(s, dict):
                 errors.append(f"Invalid value at {where}: expected an object")
                 continue
-            if "step" in s and (isinstance(s["step"], bool) or not isinstance(s["step"], int)):
-                errors.append(f"Invalid value at {where}.step: expected a whole number")
+            if "step" in s:
+                step_val = s["step"]
+                if isinstance(step_val, bool) or not isinstance(step_val, int) or step_val < 1:
+                    errors.append(f"Invalid value at {where}.step: expected a positive whole number")
+                elif step_val in seen_steps:
+                    errors.append(f"Duplicate step number {step_val} at {where}.step")
+                else:
+                    seen_steps.add(step_val)
             for f in ("source_ip", "target_host"):
                 if f in s and (not isinstance(s[f], str) or not s[f].strip()):
                     errors.append(f"Invalid value at {where}.{f}: expected text")
@@ -124,8 +157,11 @@ def run_analysis(data: dict, progress=lambda msg: None) -> list[dict]:
     progress("Calculating contextual risk scores and ranking attack paths")
     ranked = risk.rank_paths(data["attack_paths"], hosts, vulns)
 
-    progress("Agentic AI: explanation (" + ("Groq LLM" if agent.llm_enabled() else "template, no GROQ_API_KEY")
-             + "), MITRE ATT&CK mapping and remediation scripts")
+    progress(
+        "Agentic AI: explanation ("
+        + ("Groq LLM" if agent.llm_enabled() else "template, no GROQ_API_KEY")
+        + "), MITRE ATT&CK mapping and remediation scripts (PowerShell / Firewall CLI)"
+    )
     results = []
     for r in ranked:
         pid = r["path"]["attack_path_id"]

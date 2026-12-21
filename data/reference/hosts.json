@@ -1,0 +1,18 @@
+{
+  "hosts": [
+    {"hostname": "Domain_Controller", "ip": "10.0.1.x"},
+    {"hostname": "SQL_Database_01", "ip": "10.0.1.x"},
+    {"hostname": "Jump_Admin_01", "ip": "10.0.99.x"},
+    {"hostname": "App_Server_01", "ip": "10.0.0.x"},
+    {"hostname": "Mail_Server_01", "ip": "10.0.0.x"},
+    {"hostname": "File_Server_01", "ip": "10.0.0.x"},
+    {"hostname": "HR_Laptop_01", "ip": "10.0.0.x"},
+    {"hostname": "Web_Front_01", "ip": "192.168.1.x"},
+    {"hostname": "Web_Front_02", "ip": "192.168.1.x"},
+    {"hostname": "Mail_Gateway", "ip": "192.168.1.x"},
+    {"hostname": "Guest_PC_01", "ip": "192.168.1.x"},
+    {"hostname": "Kiosk_01", "ip": "192.168.1.x"},
+    {"hostname": "Lobby_Display", "ip": "192.168.1.x"},
+    {"hostname": "Print_Server_01", "ip": "192.168.1.x"}
+  ]
+}

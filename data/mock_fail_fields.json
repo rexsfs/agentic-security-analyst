@@ -1,0 +1,14 @@
+[
+  {
+    "attack_path_id": "AP-BAD2",
+    "status": "Target Compromised",
+    "total_hops": 1,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Web_Front_01"
+      }
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "attack_path_id": "AP-9021",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Web_Front_01",
+        "exploited_cve": "CVE-2021-44228"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.10",
+        "target_host": "Mail_Gateway",
+        "exploited_cve": "CVE-2023-44487"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9022",
+    "status": "Target Compromised",
+    "total_hops": 3,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Web_Front_01",
+        "exploited_cve": "CVE-2021-44228"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.10",
+        "target_host": "App_Server_01",
+        "exploited_cve": "CVE-2022-26134"
+      },
+      {
+        "step": 3,
+        "source_ip": "10.0.0.20",
+        "target_host": "Domain_Controller",
+        "exploited_cve": "CVE-2020-1472"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9023",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Web_Front_02",
+        "exploited_cve": "CVE-2021-41773"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.11",
+        "target_host": "SQL_Database_01",
+        "exploited_cve": "CVE-2017-0144"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9024",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Mail_Gateway",
+        "exploited_cve": "CVE-2023-44487"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.25",
+        "target_host": "Mail_Server_01",
+        "exploited_cve": "CVE-2021-26855"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9025",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Web_Front_02",
+        "exploited_cve": "CVE-2021-41773"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.11",
+        "target_host": "Jump_Admin_01",
+        "exploited_cve": "CVE-2019-0708"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9026",
+    "status": "Target Compromised",
+    "total_hops": 3,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Guest_PC_01",
+        "exploited_cve": "CVE-2019-0708"
+      },
+      {
+        "step": 2,
+        "source_ip": "192.168.1.51",
+        "target_host": "HR_Laptop_01",
+        "exploited_cve": "CVE-2023-23397"
+      },
+      {
+        "step": 3,
+        "source_ip": "10.0.0.60",
+        "target_host": "Print_Server_01",
+        "exploited_cve": "CVE-2021-34527"
+      }
+    ]
+  }
+]

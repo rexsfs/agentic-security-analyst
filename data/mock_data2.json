@@ -1,0 +1,19 @@
+{
+    "attack_path_id": "AP-9021",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+        {
+            "step": 1,
+            "source_ip": "External_Attacker",
+            "target_host": "Web_Front_01",
+            "exploited_cve": "CVE-2021-44228"
+        },
+        {
+            "step": 2,
+            "source_ip": "192.168.1.10",
+            "target_host": "Mail_Gateway    ",
+            "exploited_cve": "CVE-2023-44487"
+        }
+    ]
+}

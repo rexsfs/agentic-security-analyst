@@ -1,0 +1,59 @@
+[
+  {
+    "attack_path_id": "AP-9101",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Domain_Controller",
+        "exploited_cve": "CVE-2021-26855"
+      },
+      {
+        "step": 2,
+        "source_ip": "10.0.1.20",
+        "target_host": "database",
+        "exploited_cve": "CVE-2021-26855"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9102",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "10.0.99.10",
+        "target_host": "Domain_Controller",
+        "exploited_cve": "CVE-2021-26855"
+      },
+      {
+        "step": 2,
+        "source_ip": "10.0.1.20",
+        "target_host": "SQL_Database_01",
+        "exploited_cve": "CVE-2021-26855"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9103",
+    "status": "Target Compromised",
+    "total_hops": 2,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "External_Attacker",
+        "target_host": "Domain_Controller",
+        "exploited_cve": "CVE-2026-99999"
+      },
+      {
+        "step": 2,
+        "source_ip": "10.0.1.20",
+        "target_host": "SQL_Database_01",
+        "exploited_cve": "CVE-2021-26855"
+      }
+    ]
+  }
+]

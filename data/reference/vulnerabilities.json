@@ -1,22 +1,116 @@
 {
   "_comment": "Local vulnerability reference (Data Tier). cvss = CVSS base score, kev = listed in CISA KEV, fix = vendor patch command.",
-  "CVE-2019-0708": {"name": "BlueKeep (RDP)", "cvss": 9.8, "kev": true, "port": 3389,
-                    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name UserAuthentication -Value 1"},
-  "CVE-2020-1472": {"name": "Zerologon (Netlogon)", "cvss": 10.0, "kev": true, "port": 135, "privesc": true,
-                    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters' -Name FullSecureChannelProtection -Value 1"},
-  "CVE-2017-0144": {"name": "EternalBlue (SMBv1)", "cvss": 8.1, "kev": true, "port": 445,
-                    "fix": "Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force"},
-  "CVE-2020-0796": {"name": "SMBGhost (SMBv3)", "cvss": 10.0, "kev": true, "port": 445,
-                    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name DisableCompression -Value 1 -Type DWORD"},
-  "CVE-2021-34527": {"name": "PrintNightmare", "cvss": 8.8, "kev": true, "port": 445, "privesc": true,
-                     "fix": "Stop-Service -Name Spooler -Force"},
-  "CVE-2021-44228": {"name": "Log4Shell", "cvss": 10.0, "kev": true, "port": 443},
-  "CVE-2021-26855": {"name": "ProxyLogon (Exchange)", "cvss": 9.1, "kev": true, "port": 443},
-  "CVE-2021-41773": {"name": "Apache path traversal", "cvss": 7.5, "kev": true, "port": 443},
-  "CVE-2018-13379": {"name": "Fortinet VPN path traversal", "cvss": 9.8, "kev": true, "port": 443},
-  "CVE-2016-2183": {"name": "SWEET32 (TLS)", "cvss": 7.5, "kev": false, "port": 443},
-  "CVE-2023-48795": {"name": "Terrapin (SSH)", "cvss": 5.9, "kev": false, "port": 22},
-  "CVE-2008-5161": {"name": "SSH CBC plaintext recovery", "cvss": 2.6, "kev": false, "port": 22},
-  "CVE-2022-30190": {"name": "Follina (MSDT)", "cvss": 7.8, "kev": true,
-                     "fix": "reg delete HKEY_CLASSES_ROOT\\ms-msdt /f"}
+  "CVE-2019-0708": {
+    "name": "BlueKeep (RDP)",
+    "cvss": 9.8,
+    "kev": true,
+    "port": 3389,
+    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Terminal Server\\WinStations\\RDP-Tcp' -Name UserAuthentication -Value 1"
+  },
+  "CVE-2020-1472": {
+    "name": "Zerologon (Netlogon)",
+    "cvss": 10.0,
+    "kev": true,
+    "port": 135,
+    "privesc": true,
+    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Netlogon\\Parameters' -Name FullSecureChannelProtection -Value 1"
+  },
+  "CVE-2017-0144": {
+    "name": "EternalBlue (SMBv1)",
+    "cvss": 8.1,
+    "kev": true,
+    "port": 445,
+    "fix": "Set-SmbServerConfiguration -EnableSMB1Protocol $false -Force"
+  },
+  "CVE-2020-0796": {
+    "name": "SMBGhost (SMBv3)",
+    "cvss": 10.0,
+    "kev": true,
+    "port": 445,
+    "fix": "Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters' -Name DisableCompression -Value 1 -Type DWORD"
+  },
+  "CVE-2021-34527": {
+    "name": "PrintNightmare",
+    "cvss": 8.8,
+    "kev": true,
+    "port": 445,
+    "privesc": true,
+    "fix": "Stop-Service -Name Spooler -Force"
+  },
+  "CVE-2021-44228": {
+    "name": "Log4Shell",
+    "cvss": 10.0,
+    "kev": true,
+    "port": 443
+  },
+  "CVE-2021-26855": {
+    "name": "ProxyLogon (Exchange)",
+    "cvss": 9.1,
+    "kev": true,
+    "port": 443
+  },
+  "CVE-2021-41773": {
+    "name": "Apache path traversal",
+    "cvss": 7.5,
+    "kev": true,
+    "port": 443
+  },
+  "CVE-2018-13379": {
+    "name": "Fortinet VPN path traversal",
+    "cvss": 9.8,
+    "kev": true,
+    "port": 443
+  },
+  "CVE-2016-2183": {
+    "name": "SWEET32 (TLS)",
+    "cvss": 7.5,
+    "kev": false,
+    "port": 443
+  },
+  "CVE-2023-48795": {
+    "name": "Terrapin (SSH)",
+    "cvss": 5.9,
+    "kev": false,
+    "port": 22
+  },
+  "CVE-2008-5161": {
+    "name": "SSH CBC plaintext recovery",
+    "cvss": 2.6,
+    "kev": false,
+    "port": 22
+  },
+  "CVE-2022-30190": {
+    "name": "Follina (MSDT)",
+    "cvss": 7.8,
+    "kev": true,
+    "fix": "reg delete HKEY_CLASSES_ROOT\\ms-msdt /f"
+  },
+  "CVE-2023-44487": {
+    "name": "HTTP/2 Rapid Reset Attack Vulnerability",
+    "cvss": 7.5,
+    "kev": true,
+    "port": null,
+    "source": "NVD"
+  },
+  "CVE-2022-26134": {
+    "name": "Atlassian Confluence Server and Data Center Remote Code Execution Vulnerability",
+    "cvss": 9.8,
+    "kev": true,
+    "port": null,
+    "source": "NVD"
+  },
+  "CVE-2023-23397": {
+    "name": "Microsoft Office Outlook Privilege Escalation Vulnerability",
+    "cvss": 9.8,
+    "kev": true,
+    "port": null,
+    "source": "NVD"
+  },
+  "CVE-2026-99999": {
+  "name": "Test Unsafe Locked Command",
+  "cvss": 7.5,
+  "kev": false,
+  "port": 443,
+  "fix": "Invoke-Expression 'TEST_ONLY_UNSAFE_CMD'"
+}
 }

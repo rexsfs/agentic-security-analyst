@@ -1,0 +1,28 @@
+[
+  {
+    "attack_path_id": "AP-9091",
+    "status": "Target Compromised",
+    "total_hops": 1,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "10.0.99.10",
+        "target_host": "Mail_Server_01",
+        "exploited_cve": "CVE-2021-26855"
+      }
+    ]
+  },
+  {
+    "attack_path_id": "AP-9092",
+    "status": "Target Compromised",
+    "total_hops": 1,
+    "path_sequence": [
+      {
+        "step": 1,
+        "source_ip": "192.168.1.10",
+        "target_host": "Web_Front_01",
+        "exploited_cve": "CVE-2026-99999"
+      }
+    ]
+  }
+]

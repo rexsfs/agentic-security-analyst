@@ -6,9 +6,6 @@ import streamlit as st
 from ui import services
 from ui.components import ICON, md
 
-MAX_ATTEMPTS = 5
-LOCK_SECONDS = 15 * 60   # 15-minute lockout after 5 failed attempts (NFR05)
-
 
 def render() -> None:
     with st.container(key="login_card"):
@@ -25,26 +22,18 @@ def render() -> None:
         if not submitted:
             return
 
-        remaining = st.session_state.lock_until - time.time()
-        if remaining > 0:
-            st.error(f"Account locked after {MAX_ATTEMPTS} failed attempts. "
-                     f"Try again in {int(remaining) // 60 + 1} minute(s).")
-            return
-        if not admin_id or not password:
+        clean_id = admin_id.strip()
+        if not clean_id or not password:
             st.error("Please enter your Administrator ID and password.")
             return
 
-        if services.login(admin_id.strip(), password):
+        res = services.login(clean_id, password)
+        if res["ok"]:
             st.session_state.authenticated = True
-            st.session_state.admin_id = admin_id.strip()
-            st.session_state.failed_logins = 0
+            st.session_state.admin_id = clean_id
             st.session_state.logout_reason = None
             st.session_state.last_active = time.time()
             st.session_state.page = "dashboard"
             st.rerun()
 
-        st.session_state.failed_logins += 1
-        if st.session_state.failed_logins >= MAX_ATTEMPTS:
-            st.session_state.lock_until = time.time() + LOCK_SECONDS
-            st.session_state.failed_logins = 0
-        st.error("Invalid Administrator ID or password.")
+        st.error(res["message"])
