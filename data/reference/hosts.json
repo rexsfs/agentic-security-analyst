@@ -2,7 +2,7 @@
   "hosts": [
     {"hostname": "Domain_Controller", "ip": "10.0.1.x"},
     {"hostname": "SQL_Database_01", "ip": "10.0.1.x"},
-    {"hostname": "Jump_Admin_01", "ip": "10.0.99.x"},
+    {"hostname": "Jump_Admin_01", "ip": "10.0.1.x"},
     {"hostname": "App_Server_01", "ip": "10.0.0.x"},
     {"hostname": "Mail_Server_01", "ip": "10.0.0.x"},
     {"hostname": "File_Server_01", "ip": "10.0.0.x"},

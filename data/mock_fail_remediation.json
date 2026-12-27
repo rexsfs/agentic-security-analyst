@@ -6,7 +6,7 @@
     "path_sequence": [
       {
         "step": 1,
-        "source_ip": "10.0.99.10",
+        "source_ip": "10.0.1.10",
         "target_host": "Mail_Server_01",
         "exploited_cve": "CVE-2021-26855"
       }

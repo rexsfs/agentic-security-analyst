@@ -7,12 +7,12 @@
       {
         "step": 1,
         "source_ip": "External_Attacker",
-        "target_host": "Domain_Controller",
+        "target_host": "App_Server_01",
         "exploited_cve": "CVE-2021-26855"
       },
       {
         "step": 2,
-        "source_ip": "10.0.1.20",
+        "source_ip": "10.0.0.20",
         "target_host": "database",
         "exploited_cve": "CVE-2021-26855"
       }
@@ -25,7 +25,7 @@
     "path_sequence": [
       {
         "step": 1,
-        "source_ip": "10.0.99.10",
+        "source_ip": "10.0.1.10",
         "target_host": "Domain_Controller",
         "exploited_cve": "CVE-2021-26855"
       },

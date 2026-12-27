@@ -5,7 +5,7 @@ import re
 
 from backend import agent, auth, reference, risk
 
-PATH_FIELDS = ("attack_path_id", "path_sequence")
+PATH_FIELDS = ("attack_path_id", "total_hops", "path_sequence")
 STEP_FIELDS = ("step", "source_ip", "target_host", "exploited_cve")
 CVE_PATTERN = re.compile(r"^CVE-\d{4}-\d{4,}$", re.IGNORECASE)
 
