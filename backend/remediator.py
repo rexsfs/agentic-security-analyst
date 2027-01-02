@@ -13,12 +13,25 @@ def _cve_label(cve: dict) -> str:
     return cve.get("name") or cve["id"]
 
 
-def _generate_template_script(r: dict) -> str:
+def _format_mitre(mitre: list[dict] | None) -> str:
+    if not mitre:
+        return ""
+    return ", ".join(
+        f"{m['tactic_id']} {m['tactic_name']} ({m['technique_id']})"
+        for m in mitre
+        if m.get("tactic_id") and m.get("technique_id")
+    )
+
+
+def _generate_template_script(r: dict, mitre: list[dict] | None = None) -> str:
+    mitre_line = _format_mitre(mitre)
     lines = [
         f"# Remediation draft for {r['path']['attack_path_id']} -> {r['target']} (DO NOT auto-execute)",
         "# Review manually. Where both Option A and Option B appear, run the one matching your OS/CLI.",
-        "",
     ]
+    if mitre_line:
+        lines.append(f"# MITRE ATT&CK: {mitre_line}")
+    lines.append("")
     for step, cve in zip(r["steps"], r["cves"]):
         lines.append(f"# Step {step['step']}: {step['source_ip']} -> {step['target_host']} ({cve['id']} {_cve_label(cve)})")
         lines.append(f"# Target host: {step['target_host']}. Apply the vendor patch for {cve['id']}.")
@@ -46,34 +59,38 @@ def _generate_template_script(r: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def _llm_generate_script(r: dict, locked: tuple[str, ...]) -> str | None:
+def _llm_generate_script(
+    r: dict, locked: tuple[str, ...], mitre: list[dict] | None = None
+) -> str | None:
     step_lines = [
         f"Step {step['step']}: {step['source_ip']} -> {step['target_host']} via {cve['id']} "
         f"({_cve_label(cve)}, port={cve.get('port') or 'unknown'}, has_fix={bool(cve.get('fix'))})"
         for step, cve in zip(r["steps"], r["cves"])
     ]
     keep = ("\nKeep these exact vendor patch commands unchanged:\n" + "\n".join(locked)) if locked else ""
+    mitre_line = _format_mitre(mitre)
+    mitre_ctx = f"\nMapped MITRE ATT&CK techniques: {mitre_line}" if mitre_line else ""
     prompt = (
-        "Draft a concise, safe remediation script using approved PowerShell Verb-Noun cmdlets "
-        "(e.g. New-NetFirewallRule, Set-ItemProperty, Stop-Service, Get-HotFix) and/or Firewall CLI "
-        "(`netsh advfirewall firewall add rule ...`, `iptables`, or `ufw`).\n"
-        f"Never block the management subnet {mgmt_subnet()}. Include '#' comments marking target host and step. "
-        "Reply with ONLY the script, no markdown fences, no prose." + keep + "\n\n"
-        "Attack path steps:\n" + "\n".join(step_lines)
+        "Draft a concise, safe remediation script aligned to the mapped MITRE ATT&CK techniques using approved "
+        "PowerShell Verb-Noun cmdlets (e.g. New-NetFirewallRule, Set-ItemProperty, Stop-Service, Get-HotFix) "
+        "and/or Firewall CLI (`netsh advfirewall firewall add rule ...`, `iptables`, or `ufw`).\n"
+        f"Never block the management subnet {mgmt_subnet()}. Include '#' comments marking target host, step, "
+        "and mapped MITRE ATT&CK techniques. Reply with ONLY the script, no markdown fences, no prose." + keep + "\n\n"
+        "Attack path steps:\n" + "\n".join(step_lines) + mitre_ctx
     )
     text = ask_llm("You are a defensive security engineer drafting safe remediation scripts.", prompt)
     return (strip_fences(text) + "\n") if text else None
 
 
-def generate_script(r: dict) -> str:
+def generate_script(r: dict, mitre: list[dict] | None = None) -> str:
     """Use template when local fix/port metadata exists; invoke Groq LLM for NVD-only CVEs."""
     locked = tuple(c["fix"] for c in r["cves"] if c.get("fix"))
     needs_llm = any(not c.get("fix") and not c.get("port") for c in r["cves"])
     if needs_llm and llm_enabled():
-        generated = _llm_generate_script(r, locked)
+        generated = _llm_generate_script(r, locked, mitre=mitre)
         if generated:
             return generated
-    return _generate_template_script(r)
+    return _generate_template_script(r, mitre=mitre)
 
 
 def _rule_based_fix(code: str, locked: tuple[str, ...] = ()) -> str:
@@ -105,26 +122,38 @@ def _rule_based_fix(code: str, locked: tuple[str, ...] = ()) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def _llm_fix(code: str, issues: list[str], locked: tuple[str, ...] = ()) -> str | None:
+def _llm_fix(
+    code: str,
+    issues: list[str],
+    locked: tuple[str, ...] = (),
+    mitre: list[dict] | None = None,
+) -> str | None:
     keep = (
         "\nThese vendor patch commands must stay exactly as they are (do not remove or rewrite them):\n"
         + "\n".join(locked)
         if locked else ""
     )
+    mitre_line = _format_mitre(mitre)
+    mitre_ctx = f"Mapped MITRE ATT&CK techniques: {mitre_line}\n\n" if mitre_line else ""
     text = ask_llm(
         "You correct PowerShell and Firewall CLI remediation scripts. Reply with ONLY the corrected script, "
         "no markdown fences, no explanations. Keep '#' comments. Use only approved PowerShell Verb-Noun cmdlets "
         "(New-NetFirewallRule, Set-ItemProperty, Set-SmbServerConfiguration, Stop-Service, Disable-*, Get-HotFix) "
         "or Firewall CLI commands (netsh advfirewall firewall, iptables, ufw). Never block "
         f"{mgmt_subnet()} and never use destructive or Invoke-Expression commands." + keep,
-        "Validation errors:\n- " + "\n- ".join(issues) + "\n\nScript:\n" + code,
+        mitre_ctx + "Validation errors:\n- " + "\n- ".join(issues) + "\n\nScript:\n" + code,
     )
     return (strip_fences(text) + "\n") if text else None
 
 
-def remediate(r: dict, script_id: str, progress=lambda msg: None) -> dict:
+def remediate(
+    r: dict,
+    script_id: str,
+    progress=lambda msg: None,
+    mitre: list[dict] | None = None,
+) -> dict:
     """Generate -> validate -> send errors back to the agent -> retry, up to MAX_ATTEMPTS."""
-    code = generate_script(r)
+    code = generate_script(r, mitre=mitre)
     locked = tuple(c["fix"] for c in r["cves"] if c.get("fix"))
     history = []
     checks = {"Syntax": False, "Parameter": False, "Safety": False}
@@ -135,7 +164,7 @@ def remediate(r: dict, script_id: str, progress=lambda msg: None) -> dict:
         if all(checks.values()) or attempt == MAX_ATTEMPTS:
             break
         progress(f"{script_id}: attempt {attempt} failed validation, sending errors back to the agent")
-        code = _llm_fix(code, issues, locked) or _rule_based_fix(code, locked)
+        code = _llm_fix(code, issues, locked, mitre=mitre) or _rule_based_fix(code, locked)
     return {
         "script_id": script_id,
         "language": "PowerShell / Firewall CLI",

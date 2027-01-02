@@ -166,6 +166,7 @@ def run_analysis(data: dict, progress=lambda msg: None) -> list[dict]:
     for r in ranked:
         pid = r["path"]["attack_path_id"]
         explanation, source = agent.explain(r)
+        mitre = agent.map_mitre(r)
         script_id = pid.replace("AP", "RS", 1) if pid.upper().startswith("AP") else f"RS-{pid}"
         results.append({
             "path_id": pid,
@@ -179,8 +180,8 @@ def run_analysis(data: dict, progress=lambda msg: None) -> list[dict]:
             "explanation": explanation,
             "explanation_source": source,
             "impact": agent.impact(r),
-            "mitre": agent.map_mitre(r),
-            "script": agent.remediate(r, script_id, progress),
+            "mitre": mitre,
+            "script": agent.remediate(r, script_id, progress, mitre=mitre),
         })
     progress("Analysis complete")
     return results
