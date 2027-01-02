@@ -22,9 +22,9 @@ DANGEROUS_PATTERNS = (
 
 def mgmt_subnet():
     try:
-        return ipaddress.ip_network(os.getenv("MGMT_SUBNET", "10.0.99.0/24"), strict=False)
+        return ipaddress.ip_network(os.getenv("MGMT_SUBNET", "10.0.1.0/24"), strict=False)
     except ValueError:
-        return ipaddress.ip_network("10.0.99.0/24")
+        return ipaddress.ip_network("10.0.1.0/24")
 
 
 def norm(text: str) -> str:
@@ -193,18 +193,20 @@ def validate(code: str, locked: tuple[str, ...] = ()) -> tuple[dict, list[str]]:
                 port, action = _param(cmd, "LocalPort"), _param(cmd, "Action")
                 direction, remote = _param(cmd, "Direction"), _param(cmd, "RemoteAddress")
                 proto = _param(cmd, "Protocol")
-                if not _valid_ports(port):
+                action_low = (action or "").lower()
+                dir_low = (direction or "").lower()
+                if port is not None and port.lower() != "any" and not _valid_ports(port):
                     issues["Parameter"].append(f"line {n}: invalid port '{port}'")
-                if action not in ("Allow", "Block"):
+                if action_low not in ("allow", "block"):
                     issues["Parameter"].append(f"line {n}: -Action must be Allow or Block")
-                if direction not in ("Inbound", "Outbound"):
+                if dir_low not in ("inbound", "outbound"):
                     issues["Parameter"].append(f"line {n}: -Direction must be Inbound or Outbound")
                 if proto and proto.lower() not in ("tcp", "udp", "any", "icmpv4", "icmpv6"):
                     issues["Parameter"].append(f"line {n}: invalid -Protocol '{proto}'")
                 net, ok = _parse_ip(remote)
                 if not ok:
                     issues["Parameter"].append(f"line {n}: invalid -RemoteAddress '{remote}'")
-                if action == "Block" and net is not None and net.overlaps(mgmt):
+                if action_low == "block" and net is not None and net.overlaps(mgmt):
                     issues["Safety"].append(
                         f"line {n}: rule blocks {remote} in management subnet {mgmt} (admin lock-out)"
                     )

@@ -74,8 +74,15 @@ def _llm_generate_script(
         "Draft a concise, safe remediation script aligned to the mapped MITRE ATT&CK techniques using approved "
         "PowerShell Verb-Noun cmdlets (e.g. New-NetFirewallRule, Set-ItemProperty, Stop-Service, Get-HotFix) "
         "and/or Firewall CLI (`netsh advfirewall firewall add rule ...`, `iptables`, or `ufw`).\n"
-        f"Never block the management subnet {mgmt_subnet()}. Include '#' comments marking target host, step, "
-        "and mapped MITRE ATT&CK techniques. Reply with ONLY the script, no markdown fences, no prose." + keep + "\n\n"
+        f"Never block the management subnet {mgmt_subnet()} and NEVER use 0.0.0.0/0, 10.0.0.0/8, or 10.0.0.0/16 "
+        "in a Block rule (they overlap the management subnet; for External_Attacker use -RemoteAddress Any "
+        "in PowerShell or remoteip=any in netsh, or block only the exact single non-management source IP).\n"
+        "Every New-NetFirewallRule must include -Direction Inbound|Outbound, -Action Allow|Block, "
+        "-Protocol TCP|UDP|Any, -LocalPort <1-65535 or Any>, and -RemoteAddress <single IP/CIDR or Any>. "
+        "Do NOT use sudo, PowerShell variables ($...), Write-Host, if/foreach blocks, or Invoke-Expression. "
+        "Copy any locked vendor patch command verbatim on its own line with exact single quotes and no extra flags.\n"
+        "Include '#' comments marking target host, step, and mapped MITRE ATT&CK techniques. "
+        "Reply with ONLY the script, no markdown fences, no prose." + keep + "\n\n"
         "Attack path steps:\n" + "\n".join(step_lines) + mitre_ctx
     )
     text = ask_llm("You are a defensive security engineer drafting safe remediation scripts.", prompt)
@@ -140,7 +147,10 @@ def _llm_fix(
         "no markdown fences, no explanations. Keep '#' comments. Use only approved PowerShell Verb-Noun cmdlets "
         "(New-NetFirewallRule, Set-ItemProperty, Set-SmbServerConfiguration, Stop-Service, Disable-*, Get-HotFix) "
         "or Firewall CLI commands (netsh advfirewall firewall, iptables, ufw). Never block "
-        f"{mgmt_subnet()} and never use destructive or Invoke-Expression commands." + keep,
+        f"{mgmt_subnet()} and NEVER use 0.0.0.0/0, 10.0.0.0/8, or 10.0.0.0/16 in a Block rule (replace broad "
+        "overlapping CIDRs with Any / any, and never add a separate Allow rule as a workaround). "
+        "Do NOT use sudo, PowerShell variables ($...), Write-Host, or Invoke-Expression. "
+        "Copy any locked vendor patch command verbatim with exact single quotes and no extra flags." + keep,
         mitre_ctx + "Validation errors:\n- " + "\n- ".join(issues) + "\n\nScript:\n" + code,
     )
     return (strip_fences(text) + "\n") if text else None
